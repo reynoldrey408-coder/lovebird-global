@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f45d82">
+<title>Lovebird — Where connections become relationships</title>
+<style>
+:root{--pink:#f45d82;--deep:#bd315b;--ink:#24212a;--muted:#77717d;--cream:#fff8f7;--line:#f0e5e8}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:#fff}
+header{height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 7%;border-bottom:1px solid var(--line);position:sticky;top:0;background:#ffffffed;backdrop-filter:blur(12px);z-index:5}
+.logo{font-weight:850;font-size:25px;letter-spacing:-1.3px;color:var(--deep)}.logo span{color:var(--pink)}
+nav{display:flex;gap:25px;align-items:center}nav a{color:var(--muted);text-decoration:none;font-size:14px;font-weight:600}
+.btn{border:0;border-radius:999px;padding:12px 20px;font-weight:750;cursor:pointer;background:var(--pink);color:white;box-shadow:0 8px 20px #f45d8233}.btn:hover{background:var(--deep)}.btn.outline{background:white;color:var(--deep);border:1px solid #f2bdcc;box-shadow:none}
+.hero{background:linear-gradient(120deg,#fff5f5,#fff 58%,#ffe8ee);padding:76px 7% 70px;display:grid;grid-template-columns:1.05fr .95fr;gap:35px;align-items:center;min-height:500px}
+.kicker{color:var(--deep);font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+h1{font-size:clamp(42px,5.5vw,68px);line-height:1.03;letter-spacing:-3px;margin:15px 0 18px;max-width:620px}
+h1 em{color:var(--pink);font-style:normal}.hero p{font-size:17px;line-height:1.7;color:var(--muted);max-width:510px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}.note{font-size:12px!important;margin-top:18px}
+.visual{position:relative;min-height:340px;display:flex;align-items:center;justify-content:center}
+.photo{width:min(310px,75%);height:360px;border-radius:28px;background:linear-gradient(145deg,#f6b3bd,#a95b75);box-shadow:0 25px 70px #9c526033;position:relative;overflow:hidden}
+.photo:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 35%,#ffe0c9 0 13%,transparent 14%),radial-gradient(ellipse at 50% 78%,#512d45 0 30%,transparent 31%),linear-gradient(150deg,transparent 30%,#6d314f 100%);opacity:.9}
+.photo:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#24152199,transparent 48%)}
+.photo-label{position:absolute;z-index:1;bottom:22px;left:22px;color:white}.photo-label b{font-size:23px}.photo-label small{display:block;margin-top:4px}
+.float{position:absolute;background:white;padding:13px 17px;border-radius:16px;box-shadow:0 12px 35px #40202a18;font-size:13px;font-weight:700}.float.one{top:38px;left:0}.float.two{bottom:42px;right:0}
+.section{padding:66px 7%}.section-head{text-align:center;margin-bottom:30px}.section-head h2{font-size:34px;letter-spacing:-1.3px;margin:8px}.section-head p{color:var(--muted)}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.feature{border:1px solid var(--line);border-radius:20px;padding:25px;background:white}.feature .emoji{font-size:27px}.feature h3{margin:14px 0 7px}.feature p{color:var(--muted);line-height:1.6;font-size:14px}
+.discover{background:var(--cream)}.profiles{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.profile{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:white}.avatar{height:190px;display:flex;align-items:center;justify-content:center;font-size:65px;background:linear-gradient(135deg,#ffd7df,#f5b8c9)}.profile:nth-child(2) .avatar{background:linear-gradient(135deg,#d8e9ff,#a9c5e8)}.profile:nth-child(3) .avatar{background:linear-gradient(135deg,#f9e3c8,#e9bd9d)}.profile-info{padding:17px}.profile-info p{font-size:13px;color:var(--muted);margin:6px 0 13px}.tag{font-size:11px;background:#fff0f4;color:var(--deep);padding:6px 9px;border-radius:99px;margin-right:5px}
+footer{padding:30px 7%;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;color:var(--muted);font-size:13px}
+.modal-backdrop{display:none;position:fixed;inset:0;background:#21151dbb;z-index:10;align-items:center;justify-content:center;padding:18px}.modal-backdrop.show{display:flex}.modal{background:white;border-radius:22px;padding:27px;width:min(430px,100%);max-height:90vh;overflow:auto}.modal h2{margin:0 0 7px}.modal p{color:var(--muted);font-size:13px;line-height:1.5}.modal label{display:block;font-size:12px;font-weight:700;margin:13px 0 6px}.modal input,.modal select{width:100%;padding:12px;border:1px solid var(--line);border-radius:11px;font:inherit}.modal .btn{width:100%;margin-top:18px}.close{float:right;border:0;background:#fff0f4;border-radius:50%;width:32px;height:32px;cursor:pointer}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#28212a;color:white;padding:12px 18px;border-radius:99px;display:none;z-index:20;font-size:13px}
+@media(max-width:760px){header{padding:0 5%;height:64px}nav a{display:none}.hero{grid-template-columns:1fr;padding:55px 6% 35px}.visual{min-height:300px}.photo{height:310px}.section{padding:50px 6%}.features,.profiles{grid-template-columns:1fr}.section-head h2{font-size:28px}footer{padding:25px 6%}h1{letter-spacing:-2px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">lovebird<span> ♥</span></div>
+  <nav><a href="#how">How it works</a><a href="#discover">Discover</a><a href="#safety">Safety</a><button class="btn outline" onclick="openModal('login')">Log in</button><button class="btn" onclick="openModal('signup')">Join free</button></nav>
+</header>
+<main>
+<section class="hero">
+  <div>
+    <div class="kicker">Meet people. Make connections.</div>
+    <h1>Your next chapter could start with <em>hello.</em></h1>
+    <p>Meet new people from around the world. Whether you're looking for love, friendship or simply a meaningful connection, there's room for every story on Lovebird.</p>
+    <div class="actions"><button class="btn" onclick="openModal('signup')">Create your free profile</button><button class="btn outline" onclick="document.querySelector('#how').scrollIntoView({behavior:'smooth'})">See how it works</button></div>
+    <p class="note">Free to join. Be yourself. Connect at your own pace. Adults 18+ only.</p>
+  </div>
+  <div class="visual"><div class="float one">💌 Genuine connections</div><div class="photo"><div class="photo-label"><b>Every connection starts somewhere.</b><small>Find your kind of connection</small></div></div><div class="float two">🌍 One world, many stories</div></div>
+</section>
+<section class="section" id="how">
+  <div class="section-head"><div class="kicker">Simple by design</div><h2>Make a connection in three steps</h2><p>A welcoming place to meet people, wherever you are.</p></div>
+  <div class="features">
+    <article class="feature"><div class="emoji">🙋</div><h3>1. Create your profile</h3><p>Introduce yourself, add photos and share what you're interested in.</p></article>
+    <article class="feature"><div class="emoji">💗</div><h3>2. Discover people</h3><p>Explore profiles and find people with shared interests and goals.</p></article>
+    <article class="feature"><div class="emoji">💬</div><h3>3. Start connecting</h3><p>When there's mutual interest, start a conversation and see where it goes.</p></article>
+  </div>
+</section>
+<section class="section discover" id="discover">
+  <div class="section-head"><div class="kicker">A world of possibilities</div><h2>Different people. Shared possibilities.</h2><p>These are sample profile cards for the design preview, not real members.</p></div>
+  <div class="profiles">
+    <article class="profile"><div class="avatar">🌻</div><div class="profile-info"><b>Meet new perspectives</b><p>Discover people who enjoy learning, exploring and sharing ideas.</p><span class="tag">Friendship</span><span class="tag">Travel</span></div></article>
+    <article class="profile"><div class="avatar">🎧</div><div class="profile-info"><b>Find shared interests</b><p>Start with music, films, hobbies or the little things you both love.</p><span class="tag">Music</span><span class="tag">Culture</span></div></article>
+    <article class="profile"><div class="avatar">🌅</div><div class="profile-info"><b>Make room for romance</b><p>Meet someone who is also open to building a meaningful relationship.</p><span class="tag">Dating</span><span class="tag">Relationships</span></div></article>
+  </div>
+</section>
+<section class="section" id="safety">
+  <div class="section-head"><div class="kicker">Respect comes first</div><h2>A safer space to connect</h2><p>Lovebird is being designed with member safety and privacy in mind.</p></div>
+  <div class="features">
+    <article class="feature"><div class="emoji">🛡️</div><h3>Block and report</h3><p>Members will be able to block accounts and report suspicious or abusive behaviour.</p></article>
+    <article class="feature"><div class="emoji">🔒</div><h3>Privacy controls</h3><p>Plan your profile visibility and keep personal contact details private.</p></article>
+    <article class="feature"><div class="emoji">🤝</div><h3>Community standards</h3><p>Respectful behaviour, consent and an 18+ community are essential.</p></article>
+  </div>
+</section>
+<section class="section" style="text-align:center;background:#fff2f5"><div class="kicker">Your story starts here</div><h2 style="font-size:35px;margin:12px">Ready to meet someone new?</h2><p style="color:var(--muted)">Join Lovebird for free when registration launches.</p><button class="btn" onclick="openModal('signup')">Get started — it's free</button></section>
+</main>
+<footer><div><b class="logo">lovebird<span> ♥</span></b><div style="margin-top:8px">Where connections become relationships.</div></div><div>© 2026 Lovebird · Concept preview · Adults 18+ only</div></footer>
+<div class="modal-backdrop" id="modal" onclick="if(event.target===this)closeModal()"><div class="modal"><button class="close" onclick="closeModal()">✕</button><h2 id="modalTitle">Join Lovebird</h2><p id="modalDesc">Create your free profile. This is a visual demo; account creation is not connected yet.</p><form onsubmit="event.preventDefault();closeModal();showToast('Thanks! This is a demo — account registration will be connected in the next build.');">
+<div id="signupFields"><label>Your name</label><input required placeholder="How should we call you?"><label>Email address</label><input type="email" required placeholder="you@example.com"><label>Password</label><input type="password" minlength="8" required placeholder="At least 8 characters"><label>Country</label><input required placeholder="Your country"><label>Date of birth</label><input type="date" required><label>I am interested in</label><select><option>Everyone</option><option>Men</option><option>Women</option><option>Friendship</option></select></div>
+<button class="btn" type="submit" id="submitBtn">Create free profile</button></form></div></div>
+<div class="toast" id="toast"></div>
+<script>
+function openModal(mode){document.getElementById('modal').classList.add('show');let login=mode==='login';document.getElementById('modalTitle').textContent=login?'Welcome back':'Join Lovebird';document.getElementById('modalDesc').textContent=login?'The login screen is part of this preview. Authentication will be connected in the next build.':'Create your free profile. This is a visual demo; account creation is not connected yet.';document.getElementById('signupFields').style.display=login?'none':'block';document.getElementById('submitBtn').textContent=login?'Continue':'Create free profile'}
+function closeModal(){document.getElementById('modal').classList.remove('show')}
+function showToast(t){let el=document.getElementById('toast');el.textContent=t;el.style.display='block';setTimeout(()=>el.style.display='none',3500)}
+</script>
+</body></html>
